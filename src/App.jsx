@@ -29,7 +29,7 @@ export default function App() {
     return `${yyyy}-${mm}-${dd}`;
   });
   const [pastorName, setPastorName] = useState('Pastor Peping Fajarda');
-  const [pastorTitle, setPastorTitle] = useState('Senior Pastor');
+  const [pastorTitle, setPastorTitle] = useState('Church Pastor');
   const [batch, setBatch] = useState([]);
   const [activeIdx, setActiveIdx] = useState(0);
   const [isBusy, setIsBusy] = useState(false);
