@@ -33,13 +33,19 @@ body {
 /* ─────────── App layout ─────────── */
 .app {
   display: grid;
-  grid-template-columns: 380px 1fr;
+  grid-template-columns: 380px minmax(0, 1fr);
   min-height: 100vh;
+}
+
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: 340px minmax(0, 1fr);
+  }
 }
 
 @media (max-width: 900px) {
   .app {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -50,6 +56,7 @@ body {
   padding: 28px 24px 32px;
   overflow-y: auto;
   max-height: 100vh;
+  min-width: 0;
 }
 
 @media (max-width: 900px) {
@@ -227,6 +234,13 @@ body {
   flex-direction: column;
   min-height: 100vh;
   background: var(--stage-bg);
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .preview {
+    min-height: auto;
+  }
 }
 
 .preview__batch {
@@ -243,6 +257,14 @@ body {
   justify-content: center;
   padding: 24px;
   overflow: hidden;
+  min-height: 60vh;
+}
+
+@media (max-width: 900px) {
+  .preview__stage {
+    min-height: 70vw;
+    padding: 16px;
+  }
 }
 
 .cert-scale {

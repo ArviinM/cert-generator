@@ -44,8 +44,11 @@ export default function App() {
     const el = stageRef.current;
     if (!el) return;
     const update = () => {
-      const w = el.clientWidth;
-      const h = el.clientHeight;
+      const styles = getComputedStyle(el);
+      const padX = (parseFloat(styles.paddingLeft) || 0) + (parseFloat(styles.paddingRight) || 0);
+      const padY = (parseFloat(styles.paddingTop) || 0) + (parseFloat(styles.paddingBottom) || 0);
+      const w = Math.max(0, el.clientWidth - padX);
+      const h = Math.max(0, el.clientHeight - padY);
       const s = Math.min(w / CERT_W, h / CERT_H, 1);
       setScale(s > 0 ? s : 1);
     };
