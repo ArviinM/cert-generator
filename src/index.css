@@ -1,0 +1,589 @@
+:root {
+  --panel-bg: #0f1530;
+  --panel-bg-2: #161d3f;
+  --panel-text: #e8ecff;
+  --panel-text-muted: rgba(232, 236, 255, 0.65);
+  --panel-border: rgba(212, 175, 55, 0.25);
+  --panel-accent: #d4af37;
+  --panel-accent-deep: #b8941f;
+  --stage-bg: #0a0e22;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background: var(--stage-bg);
+  color: var(--panel-text);
+}
+
+/* ─────────── App layout ─────────── */
+.app {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  min-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .app {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─────────── Form panel ─────────── */
+.form-panel {
+  background: linear-gradient(180deg, var(--panel-bg) 0%, var(--panel-bg-2) 100%);
+  border-right: 1px solid var(--panel-border);
+  padding: 28px 24px 32px;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+@media (max-width: 900px) {
+  .form-panel {
+    max-height: none;
+    border-right: 0;
+    border-bottom: 1px solid var(--panel-border);
+  }
+}
+
+.form-panel__head h1 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 4px;
+  color: var(--panel-accent);
+  letter-spacing: 0.5px;
+}
+
+.form-panel__sub {
+  margin: 0 0 20px;
+  font-size: 13px;
+  color: var(--panel-text-muted);
+  letter-spacing: 0.4px;
+}
+
+.form-row {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--panel-text-muted);
+}
+
+.form-label code {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+
+.form-input,
+.form-textarea {
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  padding: 9px 11px;
+  color: var(--panel-text);
+  font-size: 14px;
+  font-family: inherit;
+  width: 100%;
+  resize: vertical;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--panel-accent);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
+}
+
+.form-textarea {
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+  min-height: 80px;
+}
+
+/* Pill switch */
+.pill-switch {
+  display: inline-flex;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.pill-switch__opt {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: var(--panel-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.pill-switch__opt:hover {
+  color: var(--panel-text);
+}
+
+.pill-switch__opt.is-active {
+  background: var(--panel-accent);
+  color: #0a1849;
+  font-weight: 600;
+}
+
+/* Buttons */
+.form-actions {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.form-actions__row {
+  display: flex;
+  gap: 8px;
+}
+
+.form-actions__row .btn {
+  flex: 1;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.15s, transform 0.05s;
+  letter-spacing: 0.3px;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn:not(:disabled):hover {
+  filter: brightness(1.08);
+}
+
+.btn:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.btn--primary {
+  background: linear-gradient(180deg, var(--panel-accent) 0%, var(--panel-accent-deep) 100%);
+  color: #0a1849;
+}
+
+.btn--secondary {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--panel-text);
+  border: 1px solid var(--panel-border);
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--panel-accent);
+  border: 1px solid var(--panel-border);
+  align-self: flex-start;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+
+/* ─────────── Preview area ─────────── */
+.preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--stage-bg);
+}
+
+.preview__batch {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 12px 20px;
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.preview__stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.cert-scale {
+  transform-origin: top left;
+  position: relative;
+}
+
+/* ─────────── Batch list ─────────── */
+.batch-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.batch-list--empty {
+  font-size: 13px;
+  color: var(--panel-text-muted);
+  padding: 8px 4px;
+}
+
+.batch-list__item {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 3px solid transparent;
+  border-radius: 4px;
+  color: var(--panel-text);
+  padding: 8px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.batch-list__item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.batch-list__item.is-active {
+  background: rgba(212, 175, 55, 0.12);
+  border-left-color: var(--panel-accent);
+}
+
+.batch-list__name {
+  font-weight: 500;
+}
+
+.batch-list__level {
+  font-size: 11px;
+  color: var(--panel-text-muted);
+}
+
+/* ─────────── Certificate (A4 landscape proportions: 1200 × 848) ─────────── */
+.certificate {
+  width: 1200px;
+  height: 848px;
+  background: var(--bg);
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.cert-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Corner ribbons (light theme overlays) */
+.cert-corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  width: 480px;
+  height: auto;
+  opacity: 0.95;
+}
+
+.cert-corner--tl { top: -8px; left: -8px; }
+.cert-corner--tr { top: -8px; right: -8px; }
+.cert-corner--bl { bottom: -8px; left: -8px; }
+.cert-corner--br { bottom: -8px; right: -8px; }
+
+.cert-confetti-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+}
+
+/* Double gold border */
+.cert-border-outer {
+  position: absolute;
+  inset: 28px;
+  border: 3px solid var(--border-color);
+  border-radius: 6px;
+  padding: 10px;
+  z-index: 1;
+}
+
+.cert-border-inner {
+  position: absolute;
+  inset: 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 24px 56px 22px;
+}
+
+.cert-content {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  z-index: 2;
+}
+
+/* Logo */
+.cert-logo-wrap {
+  margin-top: 0;
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.logo-banner {
+  width: 300px;
+  height: auto;
+  display: block;
+}
+
+.logo-banner--light {
+  width: 260px;
+}
+
+/* Eyebrow */
+.cert-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  letter-spacing: 7px;
+  color: var(--accent);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin: 8px 0 0;
+  text-indent: 7px;
+}
+
+.cert-eyebrow__rule {
+  width: 90px;
+  height: 1px;
+  background: var(--accent);
+  opacity: 0.65;
+}
+
+/* Titles */
+.cert-title-group {
+  margin-top: 22px;
+  margin-bottom: 8px;
+}
+
+.cert-salute {
+  font-family: 'Great Vibes', cursive;
+  font-size: 42px;
+  line-height: 1;
+  color: var(--script);
+  margin-bottom: -10px;
+}
+
+.cert-graduates {
+  font-family: 'Great Vibes', cursive;
+  font-size: 88px;
+  line-height: 1;
+  color: var(--name-color);
+  text-shadow: var(--title-shadow);
+  letter-spacing: 1px;
+}
+
+.cert-year {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  letter-spacing: 12px;
+  color: var(--accent);
+  margin-top: 2px;
+  font-weight: 500;
+  text-indent: 12px;
+}
+
+/* Awarded */
+.cert-awarded-group {
+  margin-top: 6px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cert-awarded {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+  letter-spacing: 8px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.cert-name {
+  font-family: 'Allura', cursive;
+  font-size: 62px;
+  line-height: 1.05;
+  color: var(--name-color);
+  text-shadow: var(--name-shadow);
+  padding: 0 12px;
+  max-width: 1000px;
+}
+
+.cert-name-rule {
+  width: 360px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    var(--accent) 20%,
+    var(--accent) 80%,
+    transparent 100%
+  );
+}
+
+.cert-level {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  letter-spacing: 4px;
+  color: var(--text);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* Recognition body */
+.cert-recognition {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 21px;
+  font-style: italic;
+  line-height: 1.45;
+  color: var(--text);
+  max-width: 960px;
+  margin: 10px auto 0;
+  padding: 0 16px;
+}
+
+/* Verse */
+.cert-verse-group {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.cert-verse-ref {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  letter-spacing: 6px;
+  color: var(--accent);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.cert-verse-text {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 20px;
+  font-style: italic;
+  color: var(--text);
+  max-width: 900px;
+  line-height: 1.45;
+  font-weight: 400;
+}
+
+/* Signature block — pushed to bottom */
+.cert-sig-group {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cert-presented {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  letter-spacing: 0.4px;
+}
+
+.cert-sig-line {
+  width: 280px;
+  height: 1px;
+  background: var(--text);
+  opacity: 0.55;
+  margin-bottom: 4px;
+}
+
+.cert-pastor-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 1px;
+}
+
+.cert-pastor-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  margin-top: 1px;
+}
