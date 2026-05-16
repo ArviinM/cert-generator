@@ -21,13 +21,7 @@ export default function App() {
   const [recognitionText, setRecognitionText] = useState(
     'In recognition of faithful diligence and honest hard work shown in your studies throughout the school year — celebrated with prayer and joy by The Potters House Christian Fellowship Church.'
   );
-  const [presentedDate, setPresentedDate] = useState(() => {
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, '0');
-    const dd = String(d.getDate()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd}`;
-  });
+  const [presentedDate, setPresentedDate] = useState('2026-05-17');
   const [pastorName, setPastorName] = useState('Pastor Peping Fajarda');
   const [pastorTitle, setPastorTitle] = useState('Church Pastor');
   const [batch, setBatch] = useState([]);
